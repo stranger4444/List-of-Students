@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Пошук студентів</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f4f6f8;
+    }
+    h2 {
+      text-align: center;
+    }
+    #search-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      width: 300px;
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    table {
+      width: 80%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: white;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Список студентів</h2>
+
+  <div id="search-container">
+    <input type="text" id="searchInput" placeholder="Введіть текст або число...">
+    <button onclick="searchTable()">Пошук</button>
+  </div>
+
+  <table id="studentsTable">
+    <thead>
+      <tr>
+        <th>Ім'я</th>
+        <th>Прізвище</th>
+        <th>Рік народження</th>
+        <th>Бали</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Іван</td><td>Петренко</td><td>2002</td><td>87</td></tr>
+      <tr><td>Марія</td><td>Коваль</td><td>2001</td><td>92</td></tr>
+      <tr><td>Олег</td><td>Шевченко</td><td>2003</td><td>75</td></tr>
+      <tr><td>Анна</td><td>Гнатюк</td><td>2000</td><td>83</td></tr>
+      <tr><td>Дмитро</td><td>Сидоренко</td><td>2002</td><td>92</td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    function searchTable() {
+      const input = document.getElementById("searchInput").value.trim().toLowerCase();
+      const table = document.getElementById("studentsTable");
+      const rows = table.getElementsByTagName("tr");
+
+      // якщо поле порожнє — показуємо всіх
+      if (input === "") {
+        for (let i = 1; i < rows.length; i++) rows[i].style.display = "";
+        return;
+      }
+
+      const isNumber = !isNaN(input);
+      for (let i = 1; i < rows.length; i++) {
+        const cells = rows[i].getElementsByTagName("td");
+        let match = false;
+
+        if (isNumber) {
+          // якщо число — шукаємо по 4 колонці (бали)
+          if (cells[3].textContent.toLowerCase().includes(input)) match = true;
+        } else {
+          // якщо текст — шукаємо по перших 3 колонках
+          for (let j = 0; j < 3; j++) {
+            if (cells[j].textContent.toLowerCase().includes(input)) {
+              match = true;
+              break;
+            }
+          }
+        }
+
+        rows[i].style.display = match ? "" : "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
